@@ -1,0 +1,114 @@
+/* قلم‌ها در خود افزونه قرار دارند. به سرویس بیرونی قلم نیاز نیست. */
+@font-face{font-family:ghalame_vazir;src:url(ghalam_ha/vazir_sade.woff2);font-weight:400}
+@font-face{font-family:ghalame_vazir;src:url(ghalam_ha/vazir_por.woff2);font-weight:700}
+:root{
+  --range_matn:#1d2035;--range_komak:#606478;--range_asli:#5546c7;
+  --range_roshan:#eeecff;--range_khat:#dedfeb;--range_zamine:#f7f8fc;
+  background:var(--range_zamine);color:var(--range_matn);
+  font:15px/1.76 ghalame_vazir,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;padding:0 clamp(12px,4vw,25px);max-width:980px;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:16px;margin:17px 0 7px}
+button,input,textarea{font:inherit;color:inherit;min-width:0}button,a,input[type="range"]{cursor:pointer}
+button{border:0;background:none;padding:0;font-weight:700;line-height:1.55}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+a,.dokme_matn{color:var(--range_asli);font-size:13px;font-weight:700;text-decoration:none}
+a:hover,.dokme_matn:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #a491ff;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}
+
+/* سطرهای مشترک، نام افزونه و دکمه‌های اصلی */
+header,.name_barname,.daste_dokme,.radife_do,.bar_chasb,.radife_dokme,
+.dokme_asli,.dokme_sade,.dokme_neshan,.dokme_roshan,.kadre_tanzim label,#baz_fehrest{
+  display:flex;align-items:center;gap:8px;
+}
+header,.radife_do,.kadre_tanzim label{justify-content:space-between}
+header{height:69px;direction:ltr;border-bottom:1px solid var(--range_khat);margin-bottom:18px}
+.name_barname{font:700 18px/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:-.4px;gap:10px}
+.dokme_neshan,.dokme_asli,.dokme_sade,.dokme_roshan{justify-content:center;min-height:40px;padding:8px 17px;border-radius:12px;font-size:14px}
+.dokme_asli{background:var(--range_asli);color:white}
+.dokme_asli:hover:not(:disabled){background:#4434b5}
+.dokme_sade,.dokme_neshan,.dokme_roshan{background:white;border:1px solid var(--range_khat)}
+.dokme_sade:hover:not(:disabled),.dokme_neshan:hover,.dokme_neshan[aria-expanded=true]{background:var(--range_roshan);color:var(--range_asli)}
+.dokme_neshan{padding:7px;min-height:36px;width:36px;border-radius:11px}
+.tamam_arz{width:100%;margin-top:13px;min-height:46px}
+.matne_komak,aside p{font-size:13px;color:var(--range_komak);margin:9px 0 14px}
+.payame_khata{color:#ae3e24;font-size:14px;margin:10px 0}
+footer{padding:15px 0 16px;margin-top:16px;border-top:1px solid var(--range_khat);text-align:center}
+footer a{color:var(--range_komak);font-weight:400;font-size:12px}
+footer bdi{font:600 12px "Segoe UI",Arial,sans-serif;margin-inline-end:4px;color:var(--range_asli)}
+
+/* ویرایش پاراگراف و انتخاب نحوهٔ شکستن متن */
+.kadre_matn,.kadre_tanzim{background:white;border:1px solid #d5d7e5;border-radius:16px;padding:13px 15px;margin:12px 0}
+.kadre_matn:focus-within{border-color:var(--range_asli);box-shadow:0 0 0 3px #5748cb10}
+textarea{display:block;width:100%;height:clamp(92px,25vh,220px);resize:vertical;min-height:76px;font:17px/1.6 "Segoe UI",Arial,sans-serif;padding:0;outline:none!important;border:0;background:none}
+textarea::placeholder{color:#888da0}
+.payine_kadr{margin-top:10px;padding-top:10px;border-top:1px solid #ecedf3;font-size:12px;color:var(--range_komak)}
+.entekhabe_halat{background:#e8eaf3;border-radius:13px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.entekhabe_halat button{border-radius:10px;min-height:36px;font-size:13px;color:var(--range_komak)}
+.entekhabe_halat button[aria-pressed=true]{color:var(--range_asli);background:white;box-shadow:0 1px 5px #1f235617}
+aside{background:var(--range_roshan);border-radius:15px;padding:14px 16px;margin:20px 0 12px}
+aside p{margin:7px 0 0;color:#464664}
+kbd{font:600 14px/1.6 "Segoe UI",Arial,sans-serif;color:var(--range_asli);padding:3px 9px;border-radius:7px;background:white;border-bottom:2px solid #d6cffc}
+
+/* پیشرفت متن و فهرست قابل انتخاب جمله‌ها */
+#peyvande_jostoju svg{width:13px;height:13px;vertical-align:-2px}
+#peyvande_jostoju{font:600 13px "Segoe UI",Arial,sans-serif}
+#navare_pishraft{width:100%;height:4px;display:block;margin:10px 0 12px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#e3e3ed}
+#navare_pishraft::-webkit-progress-bar{background:#e3e3ed}
+#navare_pishraft::-webkit-progress-value{background:var(--range_asli)}
+#navare_pishraft::-moz-progress-bar{background:var(--range_asli)}
+#fehreste_jomle{max-height:210px;overflow:auto;background:white;border-radius:12px;padding:5px;border:1px solid var(--range_khat);margin-bottom:9px}
+.radife_jomle{display:flex;align-items:center;text-align:left;direction:ltr;gap:10px;width:100%;padding:8px 9px;font:15px/1.5 "Segoe UI",Arial,sans-serif;border-radius:8px}
+.radife_jomle:hover,.radife_jomle[aria-current=true]{background:var(--range_roshan)}
+.radife_jomle span{flex:1}
+.radife_jomle small{direction:rtl;font:12px ghalame_vazir,Tahoma;color:var(--range_komak)}
+.radife_jomle b{color:var(--range_asli)}
+#jomle_jari{font:700 clamp(17px,4.2vw,22px)/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:-.2px;margin:0 0 12px;max-height:4.15em;overflow:auto}
+
+/* پخش‌کنندهٔ محلی، وضعیت انتظار، زیرنویس و منبع */
+#kadre_film{background:#111223;border-radius:16px;display:grid;place-items:center;overflow:hidden;color:white;min-height:128px}
+video,#payame_film{width:100%;aspect-ratio:16/9;object-fit:contain;max-height:max(140px,calc(100vh - 365px))}
+#payame_film{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:15px;text-align:center;overflow:auto;font-size:14px}
+.dokme_roshan{color:var(--range_matn);font-size:13px;min-height:32px;padding:4px 12px}
+#neshane_entezar{width:25px;height:25px;border:3px solid #53556a;border-top-color:#cec9ff;border-radius:50%;animation:charkheshe_neshan .85s linear infinite}
+@keyframes charkheshe_neshan{to{transform:rotate(360deg)}}
+.vaziate_film{direction:ltr;margin:9px 0;color:var(--range_komak)}
+#peyvande_film,#modate_film{font:13px/1.5 "Segoe UI",Arial,sans-serif}
+#peyvande_film{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modate_film{color:var(--range_komak);font-variant-numeric:tabular-nums}
+#matne_goftogu{background:white;border:1px solid var(--range_khat);padding:12px 14px;font:16px/1.6 "Segoe UI",Arial,sans-serif;border-radius:13px;margin:11px 0;max-height:126px;overflow:auto}
+mark{background:#ffe5a7;color:#42300f;border-radius:4px;padding:1px 2px;font-weight:600}
+.radife_dokme{margin:13px 0 9px}
+.radife_dokme button{flex:1}
+.radife_dokme #tekrare_film{flex:0 0 44px;padding:8px}
+#gozine_ha{padding:3px 0 0;flex-wrap:wrap}
+#payame_kootah:empty{display:none}
+.bar_chasb{font-size:14px;cursor:pointer}
+input{accent-color:var(--range_asli)}
+input[type=checkbox]{width:17px;height:17px;flex-shrink:0;margin:0}
+
+/* لغزندهٔ عرض و ارتفاع با مقادیر مستقل */
+.kadre_tanzim output{font:600 14px "Segoe UI",Arial,sans-serif;color:var(--range_asli)}
+.kadre_tanzim input{width:100%;margin:12px 0 18px}
+.kadre_tanzim input:last-child{margin-bottom:6px}
+#namaye_tanzim .bar_chasb{margin-top:19px}
+
+/* در پنجره‌های کم‌ارتفاع ابتدا خود فیلم و دکمه‌های پیمایش دیده می‌شوند. */
+@media(max-height:560px){
+  header{height:49px;margin-bottom:9px}.name_barname img{width:30px;height:28px}
+  #navare_pishraft{margin:6px 0 8px}#jomle_jari{font-size:17px;margin-bottom:8px;max-height:2.8em}
+  #matne_goftogu{max-height:66px;padding:7px 10px;margin:6px 0;font-size:15px}
+  .radife_dokme{margin:7px 0}.vaziate_film{margin:5px 0}
+  .dokme_sade,.dokme_asli{min-height:34px;padding:6px 10px}
+  video,#payame_film{max-height:max(138px,calc(100vh - 265px))}
+}
+@media(max-width:395px){
+  body{padding:0 10px}.name_barname{font-size:16px;gap:7px}.daste_dokme{gap:4px}
+  .dokme_matn,.bar_chasb{font-size:12px}.entekhabe_halat button{font-size:12px}
+  #namaye_vorud h1{font-size:17px}.dokme_asli,.dokme_sade{padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){#neshane_entezar{animation:none}}

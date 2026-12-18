@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://abadis.ir https://www.oxfordlearnersdictionaries.com https://dictionary.cambridge.org https://getyarn.io https://clip.cafe; media-src https://y.getyarn.io https://y.yarn.co https://clip.cafe; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>واژ | واژه و دیالوگ</title>
+  <link rel="icon" href="img/icon32.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="common.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="img/icon32.png" width="32" height="32" alt=""><b>واژ</b><span>واژه و دیالوگ</span></div>
+    <div class="row"><button id="pin" class="icon" title="همیشه روی پنجره‌ها" aria-label="همیشه روی پنجره‌ها" hidden><svg viewBox="0 0 24 24"><path d="M7 3h10m-9 0v7l-3 4v1h14v-1l-3-4V3m-4 12v7"/></svg></button>
+    <button id="gear" class="icon" title="تنظیمات" aria-label="تنظیمات" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button></div>
+  </header>
+  <main>
+    <section id="lookup">
+      <form id="search" role="search">
+        <input id="query" type="text" dir="auto" placeholder="واژه یا جملهٔ انگلیسی" autocomplete="off" spellcheck="false" maxlength="320" aria-label="واژه یا جمله">
+        <button class="submit icon" aria-label="جست‌وجو" title="جست‌وجو"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      </form>
+      <nav aria-label="منبع" id="sources">
+        <button data-src="abadis" aria-pressed="true">آبادیس</button>
+        <button data-src="oxford"><img src="img/oxford.png" alt="">آکسفورد</button>
+        <button data-src="cambridge"><img src="img/cambridge.png" alt="">کمبریج</button>
+        <button data-src="movie"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>فیلم</button>
+      </nav>
+      <div id="result" aria-live="polite"></div>
+      <div id="links"></div>
+    </section>
+    <section id="settings" hidden>
+      <div class="between"><h1>تنظیمات</h1><button id="back" class="text">برگشت</button></div>
+      <h2>میان‌برها</h2>
+      <p class="hint" id="keyHint"></p>
+      <div id="shortcuts" class="box"></div>
+      <h2>اندازهٔ پنجره</h2>
+      <div class="box sliders">
+        <label>عرض <input type="range" min="360" max="950" step="5" id="width"><output for="width" dir="ltr"></output></label>
+        <label>ارتفاع <input type="range" min="380" max="970" step="5" id="height"><output for="height" dir="ltr"></output></label>
+      </div>
+      <label class="check" id="customLine"><input type="checkbox" id="custom">منوی راست‌کلیک واژ روی متن</label>
+      <label class="check"><input type="checkbox" id="persian">نمایش ترجمهٔ آبادیس کنار تعریف انگلیسی</label>
+      <p class="hint" id="privacy"></p>
+      <p id="feedback" role="status"></p>
+      <div class="between savebar"><button id="save" class="primary">ذخیرهٔ تنظیمات</button><button id="reset" class="text">بازنشانی</button></div>
+    </section>
+  </main>
+  <div id="notice" role="status" hidden></div>
+</body></html>

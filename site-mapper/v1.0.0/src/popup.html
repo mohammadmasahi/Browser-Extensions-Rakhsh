@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نقشه‌بردار سایت</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="collector.js" defer></script>
+  <script src="export.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="icons/icon48.png" width="40" height="40" alt="">
+    <div>
+      <h1>نقشه‌بردار سایت</h1>
+      <p id="site-name" dir="auto">در حال بررسی صفحه…</p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-label="ثبت صفحه">
+      <form id="capture-form">
+        <fieldset id="capture-fields" disabled>
+          <div class="field-row">
+            <label>نام صفحه <span>اختیاری</span>
+              <input id="page-label" type="text" maxlength="80" dir="auto" placeholder="مثلاً فهرست سفارش‌ها" autocomplete="off">
+            </label>
+            <label>دسته <span>اختیاری</span>
+              <input id="category" type="text" maxlength="48" dir="auto" placeholder="مثلاً فروش" autocomplete="off">
+            </label>
+          </div>
+          <details class="settings">
+            <summary>گزینه‌های ثبت</summary>
+            <label class="check"><input type="checkbox" id="include-labels"> عنوان صفحه، سرستون‌ها و برچسب‌ها</label>
+            <label class="check"><input type="checkbox" id="include-names"> شناسه‌ها، کلاس‌ها و نام فیلدها</label>
+            <p>این گزینه‌ها ممکن است نام‌های داخلی را وارد خروجی کنند.</p>
+          </details>
+          <button class="primary" type="submit">ثبت ساختار این صفحه</button>
+        </fieldset>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="saved-section" aria-labelledby="saved-title">
+      <div class="section-heading">
+        <h2 id="saved-title">صفحه‌های ثبت‌شده</h2>
+        <span id="page-count" class="count" aria-hidden="true">۰</span>
+      </div>
+      <p id="empty" class="empty">هنوز صفحه‌ای برای این سایت ثبت نشده است.</p>
+      <ul id="snapshots" aria-label="فهرست صفحه‌های ثبت‌شده"></ul>
+      <div class="export-row">
+        <button type="button" id="show-preview" class="secondary" aria-expanded="false" aria-controls="preview" disabled>مرور فایل‌ها</button>
+        <button type="button" id="download" class="secondary" disabled>دریافت فایل ZIP</button>
+      </div>
+      <section id="preview" class="preview" aria-label="پیش‌نمایش بسته" hidden>
+        <label for="file-name">فایل</label>
+        <select id="file-name" dir="ltr"></select>
+        <textarea id="file-preview" dir="auto" rows="8" readonly aria-label="محتوای فایل"></textarea>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

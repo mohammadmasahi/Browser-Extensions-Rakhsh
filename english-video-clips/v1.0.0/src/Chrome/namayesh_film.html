@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- تمام کد و فونت از خود بسته می‌آیند. تنها مقصد درخواست و پخش، سایت کلیپ است. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://clip.cafe; media-src https://clip.cafe; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>English Video clips</title>
+  <link rel="icon" href="neshan_ha/neshan_32.png">
+  <link rel="stylesheet" href="rang_o_chideman.css">
+  <script defer src="motore_jostoju.js"></script>
+  <script defer src="modire_pakhsh.js"></script>
+  <script defer src="rabete_karbar.js"></script>
+</head>
+<body>
+  <!-- سربرگ ثابت هر سه نما و نشان کاربر -->
+  <header>
+    <div class="name_barname" dir="ltr">
+      <img src="neshan_ha/neshan_asli.svg" width="38" height="35" alt="E-L Video">
+      <strong>English Video clips</strong>
+    </div>
+    <div class="daste_dokme">
+      <button id="virayesh_matn" hidden title="ویرایش پاراگراف" aria-label="ویرایش پاراگراف" class="dokme_neshan">
+        <svg viewBox="0 0 24 24"><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16.5 3.5a2.83 2.83 0 0 1 4 4l-10 10-5 1 1-5z"/></svg>
+      </button>
+      <button id="baz_tanzim" class="dokme_neshan" title="تنظیمات" aria-label="تنظیمات" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="8.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="8.5" cy="18" r="2.3"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <!-- کاربر می‌تواند متن انتخابی را ویرایش یا یک پاراگراف جدید وارد کند. -->
+    <section id="namaye_vorud">
+      <div class="radife_do">
+        <h1>متن انگلیسی</h1>
+        <button class="dokme_matn" id="gozashtan_matn">چسباندن از کلیپ‌بورد</button>
+      </div>
+      <form id="form_jostoju">
+        <div class="kadre_matn">
+          <textarea dir="ltr" id="matne_asli" aria-label="متن انگلیسی" spellcheck="false" autocomplete="off" placeholder="How are you? Thank you so much."></textarea>
+          <div class="radife_do payine_kadr">
+            <span id="tedade_jomle">۰ جمله</span>
+            <button type="button" class="dokme_matn" id="nemune_matn">امتحان متن نمونه</button>
+          </div>
+        </div>
+        <!-- حالت یکپارچه هیچ جمله‌ای را جداگانه جست‌وجو نمی‌کند. -->
+        <div id="raveshe_jostoju" class="entekhabe_halat" role="group" aria-label="شیوهٔ جست‌وجو">
+          <button type="button" id="jomle_jomle" aria-pressed="true">جمله‌به‌جمله</button>
+          <button type="button" id="tamame_matn" aria-pressed="false">کل متن در یک کلیپ</button>
+        </div>
+        <p id="khataye_vorud" class="payame_khata" role="status" hidden></p>
+        <button type="submit" class="dokme_asli tamam_arz">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+          جست‌وجو در Clip.Cafe
+        </button>
+      </form>
+      <aside>
+        <div class="radife_do"><strong>از هر برگه شروع کنید</strong><kbd id="namaye_mianbor" dir="ltr">Alt+Q</kbd></div>
+        <p>متن را انتخاب یا کپی کنید و میان‌بر را بزنید. اگر متنی انتخاب نشده باشد، افزونه از کلیپ‌بورد می‌خواند.</p>
+      </aside>
+      <p class="matne_komak">فقط عبارت‌های جست‌وجو به Clip.Cafe فرستاده می‌شوند. متن محرمانه را جست‌وجو نکنید.</p>
+    </section>
+
+    <!-- فهرست جمله‌ها، شمارهٔ جاری و پیوند جست‌وجوی مستقیم -->
+    <section id="namaye_pakhsh" hidden>
+      <div class="radife_do sare_goftogu">
+        <button id="baz_fehrest" class="dokme_matn" aria-expanded="false" aria-controls="fehreste_jomle">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>
+          <span id="jaygahe_jomle"></span>
+        </button>
+        <a id="peyvande_jostoju" dir="ltr" target="_blank" rel="noreferrer noopener">Clip.Cafe <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+      </div>
+      <progress id="navare_pishraft" max="1" value="0" aria-label="پیشرفت پاراگراف"></progress>
+      <div id="fehreste_jomle" hidden></div>
+      <h2 id="jomle_jari" dir="ltr"></h2>
+
+      <!-- فقط ویدئوی تأییدشدهٔ خود سایت پخش می‌شود. هیچ صفحهٔ بیرونی در این قاب نیست. -->
+      <div id="kadre_film">
+        <video id="pakhsh_konande" dir="ltr" controls playsinline preload="metadata" hidden></video>
+        <div id="payame_film" role="status" aria-live="polite">
+          <div id="neshane_entezar" hidden></div>
+          <p id="matne_payam"></p>
+          <button class="dokme_roshan" id="talashe_dobare" hidden>تلاش دوباره</button>
+        </div>
+      </div>
+      <div class="radife_do vaziate_film">
+        <a dir="ltr" id="peyvande_film" target="_blank" rel="noreferrer noopener"></a>
+        <span id="modate_film" dir="ltr"></span>
+      </div>
+      <p dir="ltr" id="matne_goftogu" hidden></p>
+
+      <!-- پیمایش اصلی، جابه‌جایی بین کلیپ‌های همان جمله و کنترل پخش خودکار -->
+      <div class="radife_dokme" dir="ltr">
+        <button class="dokme_asli" id="filme_badi"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> بعدی</button>
+        <button class="dokme_sade" id="tekrare_film" title="پخش دوباره" aria-label="پخش دوباره"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.1 7M3 5v6h6"/></svg></button>
+        <button class="dokme_sade" id="filme_ghabli">قبلی <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div id="gozine_ha" class="radife_do">
+        <label class="bar_chasb"><input id="pakhsh_peyvaste" type="checkbox" checked>پخش پیاپی</label>
+        <button class="dokme_matn" id="haman_jomle"></button>
+      </div>
+      <p id="payame_kootah" class="matne_komak" role="status"></p>
+      <button class="dokme_matn" id="natije_bishtar" hidden>نتیجه‌های بیشتر برای این جمله</button>
+    </section>
+
+    <!-- اندازه‌ها در تنظیمات محلی مرورگر ذخیره می‌شوند. -->
+    <section id="namaye_tanzim" hidden>
+      <div class="radife_do"><h1>تنظیمات</h1><button id="bastane_tanzim" class="dokme_matn">بازگشت</button></div>
+      <h2>اندازهٔ پنجره</h2>
+      <div class="kadre_tanzim">
+        <label for="arz_panjere">عرض <output for="arz_panjere" id="namaye_arz" dir="ltr"></output></label>
+        <input type="range" min="360" max="1100" step="10" dir="ltr" id="arz_panjere">
+        <label for="ertefa_panjere">ارتفاع <output for="ertefa_panjere" id="namaye_ertefa" dir="ltr"></output></label>
+        <input type="range" min="420" max="1000" step="10" dir="ltr" id="ertefa_panjere">
+      </div>
+      <label class="bar_chasb"><input type="checkbox" id="tanzime_pakhsh">بعد از هر کلیپ، پخش به‌طور خودکار ادامه پیدا کند.</label>
+      <p class="matne_komak">در حالت جمله‌به‌جمله، ابتدا یک کلیپ برای هر جمله به ترتیب متن پخش می‌شود. در دور بعد، نمونه‌های دیگر همان جمله‌ها را می‌بینید.</p>
+      <div class="radife_do">
+        <button id="zakhire_tanzim" class="dokme_asli">ذخیرهٔ تنظیمات</button>
+        <button id="bazneshani_tanzim" class="dokme_matn">بازنشانی</button>
+      </div>
+      <p class="payame_khata" role="status" id="khataye_tanzim"></p>
+      <h2>میان‌بر صفحه‌کلید</h2>
+      <p id="rahnamaye_mianbor" class="matne_komak"></p>
+    </section>
+  </main>
+
+  <!-- لینک پروژه فقط با کلیک کاربر باز می‌شود. -->
+  <footer><a dir="rtl" href="https://github.com/mohammadmasahi" rel="noopener noreferrer" target="_blank">به گیت‌هاب ما سر بزنید <bdi>@mohammadmasahi</bdi></a></footer>
+</body>
+</html>

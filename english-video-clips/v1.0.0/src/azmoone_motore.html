@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>آزمون آفلاین English Video clips</title>
+<!-- این فایل یک پوشه بالاتر از Chrome است. هیچ ارتباطی با اینترنت لازم نیست. -->
+<script src="Chrome/motore_jostoju.js"></script>
+<h1>آزمون آفلاین موتور جست‌وجو</h1>
+<p>داده‌های این صفحه ساختگی‌اند و هیچ درخواستی به سایت نمی‌فرستند.</p>
+<ol id="gozareshe_azmoon"></ol>
+<strong id="jam_bandi"></strong>
+<script>
+'use strict';
+// هر آزمون مستقل اجرا می‌شود تا یک شکست، نتیجهٔ سایر آزمون‌ها را پنهان نکند.
+let tedade_movafagh = 0;
+let tedade_kol = 0;
+function sanjeshe_halat(name_azmoon, tabe_azmoon) {
+  const radife_gozaresh = document.createElement('li');
+  tedade_kol++;
+  try {
+    if (!tabe_azmoon()) throw Error('نتیجه با انتظار برابر نیست.');
+    radife_gozaresh.textContent = 'موفق — ' + name_azmoon;
+    tedade_movafagh++;
+  } catch (khataye_azmoon) {
+    radife_gozaresh.textContent = 'ناموفق — ' + name_azmoon + ' — ' + khataye_azmoon.message;
+  }
+  document.getElementById('gozareshe_azmoon').append(radife_gozaresh);
+}
+
+// جداسازی، تشخیص و یکسان‌سازی عبارت‌ها
+sanjeshe_halat('دو جمله', () => joda_kardan('How are you? Thank you so much.').length === 2);
+sanjeshe_halat('عبارت کامل', () => joda_kardan('How are you? Thank you so much.', true).length === 1);
+sanjeshe_halat('حفظ نام و مخفف', () => joda_kardan('Dr. Lee is here. Hi!').length === 2);
+sanjeshe_halat('اعداد اعشاری', () => joda_kardan('Try 3.14. Good!').length === 2);
+sanjeshe_halat('خط جدید', () => joda_kardan('One\nTwo').length === 2);
+sanjeshe_halat('آپاستروف خمیده', () => neshani_jostoju('I don’t know.') === 'https://clip.cafe/s/i-don%27t-know');
+sanjeshe_halat('مرز واژه', () => !yaftan_baze('The answer', 'he'));
+sanjeshe_halat('تطابق با نشانه‌گذاری', () => yaftan_baze('Well, How are you?', 'how ARE you').az_harf === 6);
+sanjeshe_halat('رد جابه‌جایی کلمات', () => !yaftan_baze('How you are', 'How are you'));
+sanjeshe_halat('رد حذف کلمهٔ وسط', () => !yaftan_baze('I really like it', 'I like it'));
+sanjeshe_halat('جملهٔ خیلی بلند', () => {try {joda_kardan('hi '.repeat(200));return false;}catch{return true;}});
+sanjeshe_halat('رد نشانی بیرونی', () => !neshani_mojaz('https://clip.cafe.example.org/film/x/'));
+sanjeshe_halat('رد اسکریپت', () => !neshani_mojaz('javascript:alert(1)'));
+
+// نمونهٔ کوچک از ساختار کارت و پیوند صفحهٔ بعد
+const karte_nemune = '<div class="searchResultClip"><a class="smallClipContainer" href="film-2000/salam/"></a><div class="clipMovie">Movie</div><div class="clipTrans"><b>Transcript:</b><br>How <u>are you</u>?</div></div>';
+const sanade_nemune = sakht_sanad(karte_nemune + karte_nemune + '<a class="pager-next" href="?s=how-are-you&amp;ss=1&amp;p=2"></a>');
+const natije_nemune = khandan_natije(sanade_nemune, 'How are you?');
+sanjeshe_halat('حذف تکراری‌ها', () => natije_nemune.film_ha.length === 1);
+sanjeshe_halat('بررسی متن دیالوگ', () => natije_nemune.film_ha[0].matne_zirnevis === 'How are you?');
+sanjeshe_halat('صفحهٔ بعد', () => natije_nemune.safhe_badi.endsWith('&p=2'));
+sanjeshe_halat('نبود تطابق', () => !khandan_natije(sakht_sanad(karte_nemune), 'Goodbye').film_ha.length);
+
+// پخش فقط از منبع تأییدشدهٔ Clip.Cafe
+sanjeshe_halat('خواندن فراداده', () => khandan_film(sakht_sanad('<meta property="og:video" content="https://clip.cafe/videos/film.mp4">')).endsWith('film.mp4'));
+sanjeshe_halat('منبع جایگزین ویدئو', () => khandan_film(sakht_sanad('<video><source src="/videos/film.mp4"></video>')).endsWith('film.mp4'));
+sanjeshe_halat('نپذیرفتن فایل خارجی', () => {try {khandan_film(sakht_sanad('<video src="https://elsewhere.invalid/videos/film.mp4"></video>'));return false;}catch{return true;}});
+document.getElementById('jam_bandi').textContent = tedade_movafagh + ' / ' + tedade_kol;
+</script></html>

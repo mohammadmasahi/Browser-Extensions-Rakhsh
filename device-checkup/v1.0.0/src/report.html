@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>چکاپ امنیت دستگاه</title>
+  <link rel="icon" href="icons/shield-48.png">
+  <link rel="stylesheet" href="report.css">
+  <script type="module" src="report.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <img width="52" height="52" src="icons/shield-96.png" alt="">
+      <div>
+        <h1>چکاپ امنیت دستگاه</h1>
+        <p>اندروید، فایرفاکس و حساب‌های گوگل و ChatGPT</p>
+      </div>
+    </header>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">آمادگی بر اساس چک‌لیست</h2>
+      <p class="score" id="score" aria-live="polite">در حال خواندن گزارش…</p>
+      <div class="score-bar" aria-hidden="true">
+        <div id="ready-bar"></div>
+        <div id="action-bar"></div>
+      </div>
+      <dl class="counts">
+        <div><dt class="legend ready">آماده</dt><dd id="ready-count">–</dd></div>
+        <div><dt class="legend action">نیاز به اقدام</dt><dd id="action-count">–</dd></div>
+        <div><dt class="legend unknown">بررسی‌نشده</dt><dd id="unknown-count">–</dd></div>
+      </dl>
+      <p class="scope">این عدد، تعداد موارد آماده در این چک‌لیست است. نتیجهٔ رسمی Play Integrity را در خود Google Play می‌بینید و دستی ثبت می‌کنید. نتیجهٔ داخلی بررسی دستگاه در ChatGPT در دسترس افزونه نیست.</p>
+    </section>
+
+    <p class="notice" id="platform-notice" hidden>بررسی‌های دستگاه برای فایرفاکس اندروید طراحی شده‌اند.</p>
+    <noscript><p class="notice">برای نمایش و ذخیرهٔ گزارش، جاوااسکریپت افزونه باید اجرا شود.</p></noscript>
+    <p class="notice" id="storage-notice" role="status" hidden></p>
+
+    <section class="check-section" aria-labelledby="checks-title">
+      <div class="section-header">
+        <h2 id="checks-title">موارد بررسی</h2>
+        <div class="filters" role="group" aria-label="نمایش موارد">
+          <button type="button" data-filter="all" aria-pressed="true">همه</button>
+          <button type="button" data-filter="android" aria-pressed="false">اندروید</button>
+          <button type="button" data-filter="firefox" aria-pressed="false">فایرفاکس</button>
+          <button type="button" data-filter="accounts" aria-pressed="false">حساب‌ها</button>
+        </div>
+      </div>
+      <div id="checks" class="check-list"></div>
+    </section>
+
+    <details class="help">
+      <summary>رفع خطای ورود یا بررسی دستگاه در ChatGPT</summary>
+      <div class="help-content">
+        <p id="offline-hint" class="notice" hidden>فایرفاکس وضعیت اتصال را آفلاین گزارش می‌کند. وای‌فای یا اینترنت همراه را بررسی کنید.</p>
+        <ol>
+          <li>تاریخ، ساعت و منطقهٔ زمانی دستگاه را بررسی کنید. سپس اتصال اینترنت را امتحان کنید و ChatGPT را دوباره باز کنید.</li>
+          <li>اپ رسمی ChatGPT، Google Play Store و اندروید را به‌روز کنید. اگر مشکل فقط در اپ رخ می‌دهد، با همان روش اصلی ورود، نسخهٔ وب ChatGPT را امتحان کنید.</li>
+          <li>اگر ورود از داخل اپ اندروید خطا می‌دهد، راهنمای OpenAI برای انتخاب مرورگر پیش‌فرض سازگار را ببینید. اگر خطا ادامه دارد، متن کامل خطا را برای پشتیبانی OpenAI بفرستید.</li>
+        </ol>
+        <div class="links">
+          <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt" target="_blank" rel="noopener noreferrer">راهنمای ورود OpenAI</a>
+          <a href="https://help.openai.com/en/articles/7910461-troubleshooting-the-chatgpt-mobile-app" target="_blank" rel="noopener noreferrer">راهنمای اپ ChatGPT</a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">باز کردن ChatGPT وب</a>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <p>پاسخ‌ها روی همین فایرفاکس ذخیره می‌شوند. بررسی آنلاین نسخه، تنها فهرست عمومی انتشار را از موزیلا می‌گیرد.</p>
+      <button type="button" class="text-button" id="reset">پاک‌کردن گزارش</button>
+    </footer>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">پاک‌کردن گزارش؟</h2>
+      <p>پاسخ‌ها و آخرین نتیجهٔ بررسی نسخه پاک می‌شوند.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="text-button" autofocus>انصراف</button>
+        <button type="submit" value="reset" class="primary">پاک‌کردن</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="check-template">
+    <details class="check">
+      <summary class="check-summary">
+        <span class="check-main">
+          <span class="check-title"></span>
+          <span class="check-description"></span>
+          <span class="check-status" data-status="unknown"></span>
+        </span>
+        <span class="chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="check-body">
+        <div class="check-inspect">
+          <h3>روش بررسی</h3>
+          <p class="check-path"></p>
+        </div>
+        <div class="check-extra"></div>
+        <div>
+          <h3>اقدام پیشنهادی</h3>
+          <p class="check-fix"></p>
+        </div>
+        <div class="links check-links"></div>
+      </div>
+    </details>
+  </template>
+
+  <template id="manual-template">
+    <fieldset class="answer">
+      <legend>نتیجهٔ بررسی شما</legend>
+      <div class="answer-options">
+        <label><input type="radio" value="ready"><span>آماده</span></label>
+        <label><input type="radio" value="action"><span>نیاز به اقدام</span></label>
+        <label><input type="radio" value="unknown"><span>بررسی‌نشده</span></label>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="version-template">
+    <div class="version-panel">
+      <dl class="version-values">
+        <div><dt>نسخهٔ نصب‌شده</dt><dd><bdi id="installed-version">–</bdi></dd></div>
+        <div><dt>انتشار پایدار عمومی</dt><dd><bdi id="public-version">–</bdi></dd></div>
+      </dl>
+      <p class="version-result" id="version-result"></p>
+      <button type="button" class="primary" id="check-version" disabled>بررسی آنلاین نسخه</button>
+      <p class="version-feedback" id="version-feedback" role="status"></p>
+    </div>
+  </template>
+</body>
+</html>

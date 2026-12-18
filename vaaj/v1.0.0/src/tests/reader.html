@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Vaaj reader tests</title>
+<script src="../web/common.js"></script><script src="../web/reader.js"></script>
+<h1>Vaaj reader tests</h1><pre id="out"></pre>
+<script>
+const out=document.querySelector('#out');
+let passed=0;
+function check(name,ok){out.textContent+=(ok?'PASS ':'FAIL ')+name+'\n';if(!ok)throw new Error(name);passed++}
+check('English multiword',Vaaj.phrase("How are you?")&&!Vaaj.phrase("don't"));
+check('URL encoding',Vaaj.url('abadis','Take off!')==='https://abadis.ir/entofa/take-off/');
+check('Persian direction',Vaaj.url('abadis','آب').includes('/fatoen/'));
+check('Reject unsafe origins',!Vaaj.allowed('https://clip.cafe.example.org/')&&!Vaaj.allowed('javascript:alert(1)'));
+check('Size boundaries',Vaaj.options({width:42,height:9000}).width===360&&Vaaj.options({height:9000}).height===970);
+check('Bad shortcut settings',Vaaj.options({keys:['Alt+2','Alt+2','Alt+3','Alt+4']}).keys[0]==='Alt+1');
+check('Shortcut from physical key',Vaaj.hotkey({code:'KeyR',altKey:true,shiftKey:true})==='Alt+Shift+R');
+const d=Reader.parse;
+const ab=Reader.abadis(d('<main><div class="boxMain"><h1>book</h1><hr><b>معنی</b>: فصل، کتاب<hr><b>معانی دیگر</b>: دفتر<div id="meanTools">ignore</div></div><div class="anaTermExp">The book</div><div class="anaTermMean">آن کتاب</div></main>'));
+check('Example-supported ranking',ab.primary==='کتاب'&&ab.supported&&ab.others==='فصل'&&ab.extra==='دفتر');
+check('No entry',Reader.abadis(d('<p>Check your browser</p>'))===null);
+const ox=Reader.english(d('<li class="sense"><span class="def">a printed work</span><ul class="examples"><li class="x">A book.</li></ul></li>'),true);
+check('Oxford sample',ox.definitions[0].example==='A book.');
+const cam=Reader.english(d('<div class="entry-body"><span class="hw dhw">test</span><div class="def-block ddef_block"><div class="def ddef_d db">an assessment:</div><div class="examp dexamp"><span class="eg deg">A test.</span></div></div></div>'),false);
+check('Cambridge sample',cam.title==='test'&&cam.definitions[0].text==='an assessment'&&cam.definitions[0].example==='A test.');
+const cafe=d('<div class="searchResultClip"><a class="smallClipContainer" href="sample-2025/where-are-you/"></a><div class="clipTrans">Where are you?</div></div>');
+check('Quote filtering',Reader.clips(cafe,true,'where are you').length===1&&Reader.clips(cafe,true,'are you sure').length===0);
+const yarn=d('<div class="card"><a href="/yarn-clip/12345678-1000-1000-1000-123456789012"></a><div class="transcript">I know!</div></div>');
+const clip=Reader.clips(yarn,false,'I know')[0];
+check('Yarn quote',clip.exact&&clip.source==='Yarn');
+check('MP4 allowlist',Reader.media(d('<meta property="og:video" content="https://malicious.invalid/fake.mp4">'),clip)==='');
+check('MP4 from metadata',Reader.media(d('<meta property="og:video:url" content="https://y.getyarn.io/ok.mp4?v=0">'),clip).endsWith('ok.mp4?v=0'));
+check('Video element fallback',Reader.media(d('<video><source src="https://y.getyarn.io/ok.mp4"></video>'),clip).endsWith('ok.mp4'));
+out.textContent+=passed+' checks passed';
+</script></html>

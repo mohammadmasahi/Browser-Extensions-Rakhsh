@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "English Video clips",
+  "version": "1.0.0",
+  "description": "با Alt+Q دیالوگ‌های انگلیسی را در Clip.Cafe ببینید. به گیت‌هاب ما سر بزنید https://github.com/mohammadmasahi",
+  "homepage_url": "https://github.com/mohammadmasahi",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://clip.cafe/*"
+  ],
+  "icons": {
+    "16": "neshan_ha/neshan_16.png",
+    "32": "neshan_ha/neshan_32.png",
+    "48": "neshan_ha/neshan_48.png",
+    "64": "neshan_ha/neshan_64.png",
+    "128": "neshan_ha/neshan_128.png"
+  },
+  "action": {
+    "default_title": "English Video clips | باز کردن پخش‌کننده"
+  },
+  "commands": {
+    "peyda_kardan": {
+      "suggested_key": {
+        "default": "Alt+Q"
+      },
+      "description": "پخش کلیپ‌های متن انتخاب‌شده یا کپی‌شده"
+    }
+  },
+  "options_ui": {
+    "page": "namayesh_film.html#tanzim_ha",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": [
+      "pas_zamine.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "english-video-clips@mohammadmasahi.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- راهنما بدون اینترنت و بدون اجرای کد افزونه خوانده می‌شود. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Video clips | راهنمای نصب</title>
+  <style>
+    /* قلم‌های بسته برای یکسان ماندن صفحه در دو مرورگر */
+    @font-face{font-family:ghalame_vazir;src:url(Chrome/ghalam_ha/vazir_sade.woff2)}
+    @font-face{font-family:ghalame_vazir;src:url(Chrome/ghalam_ha/vazir_por.woff2);font-weight:700}
+    *{box-sizing:border-box}
+    body{background:#f6f7fc;color:#1c213b;margin:0 auto;width:min(820px,94%);font:16px/1.94 ghalame_vazir,Tahoma,sans-serif;padding:24px 0}
+    header,section,footer{border-radius:18px;border:1px solid #e0e3ef;padding:18px clamp(16px,4vw,34px);background:white;margin-bottom:15px}
+    header{display:flex;align-items:center;gap:15px;direction:ltr}
+    h1{font:700 clamp(20px,4vw,28px) "Segoe UI",Arial,sans-serif;margin:0}
+    h2{color:#493ab3;font-size:19px;margin:0 0 7px}
+    p,ol{margin:6px 0}ol{padding-right:22px}
+    code,bdi,kbd{direction:ltr;unicode-bidi:isolate}
+    code,kbd{display:inline-block;font:600 14px/1.65 "Segoe UI",Arial,sans-serif;padding:2px 6px;background:#eeedff;color:#413698;border-radius:6px;max-width:100%;overflow-wrap:anywhere}
+    kbd{border-bottom:2px solid #c6bffd}
+    a{color:#493ab3;text-underline-offset:4px}
+    .matne_engilisi{direction:ltr;font:19px/1.6 "Segoe UI",Arial,sans-serif;background:#f9f8ff;border:1px dashed #978fcf;border-radius:11px;padding:12px 15px;user-select:all;cursor:text}
+    .nokte_mohem{background:#fff5da;border-radius:10px;padding:10px 14px}
+    footer{font-size:14px;text-align:center}
+    @media print{section{break-inside:avoid}body{background:white}}
+  </style>
+</head>
+<body>
+  <!-- نصب در هر دو مرورگر مستقل است. -->
+  <header><img src="Chrome/neshan_ha/neshan_asli.svg" width="56" alt="E-L Video"><h1>English Video clips</h1></header>
+  <section>
+    <h2>شروع سریع</h2>
+    <p>بستهٔ ZIP را به‌طور کامل استخراج کنید. فقط پوشهٔ مربوط به مرورگر خود را به آن معرفی کنید. هر دو پوشه کد خوانا و آمادهٔ اجرا دارند.</p>
+    <p>در یک صفحهٔ معمولی مرورگر، پاراگراف انگلیسی را انتخاب کنید یا آن را کپی کنید و <kbd>Alt+Q</kbd> را بزنید. متن انتخاب‌شده اولویت دارد. در صورت نبودن انتخاب، افزونه متن کلیپ‌بورد را می‌خواند.</p>
+    <p>برای آزمایش، عبارت زیر را کپی کنید. به یک برگهٔ وب برگردید، مطمئن شوید چیزی انتخاب نیست و <kbd>Alt+Q</kbd> را بزنید.</p>
+    <p class="matne_engilisi" lang="en">How are you? Thank you so much.</p>
+    <p>برای ورود دستی روی نماد افزونه بزنید. متن را در کادر بچسبانید و دکمهٔ جست‌وجو یا <kbd>Ctrl+Enter</kbd> را فشار دهید.</p>
+  </section>
+  <section>
+    <h2>کروم ۱۱۶ یا جدیدتر</h2>
+    <ol>
+      <li><code>chrome://extensions</code> را در نوار نشانی باز و <bdi>Developer mode</bdi> را روشن کنید.</li>
+      <li>روی <bdi>Load unpacked</bdi> بزنید و پوشهٔ <code>Chrome</code> را که حاوی <code>manifest.json</code> است، انتخاب کنید. این پوشه را در جای ثابتی نگه دارید.</li>
+      <li>اگر میان‌بر به برنامهٔ دیگری اختصاص داده شده، آن را در <code>chrome://extensions/shortcuts</code> تغییر دهید.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>فایرفاکس ۱۴۲ یا جدیدتر</h2>
+    <ol>
+      <li>به <code>about:debugging#/runtime/this-firefox</code> بروید.</li>
+      <li>روی <bdi>Load Temporary Add-on</bdi> بزنید و فایل <code>Firefox/manifest.json</code> را انتخاب کنید.</li>
+      <li>برای تغییر میان‌بر، در <code>about:addons</code> از منوی چرخ‌دنده گزینهٔ <bdi>Manage Extension Shortcuts</bdi> را بزنید.</li>
+    </ol>
+    <p class="nokte_mohem">افزونه امضای موزیلا ندارد. پس از خروج کامل از فایرفاکس، بارگذاری موقت را تکرار کنید.</p>
+  </section>
+  <!-- راهنمای پخش و کنترل جست‌وجو -->
+  <section>
+    <h2>جست‌وجو و پخش</h2>
+    <p><strong>جمله‌به‌جمله</strong> ابتدا یک کلیپ از هر جمله به ترتیب پاراگراف پخش می‌شود. در دور بعد نمونه‌های دیگر همان جمله‌ها را می‌بینید. با زدن شمارهٔ جمله، فهرست را باز کنید و مستقیماً به جملهٔ دلخواه بروید.</p>
+    <p><strong>کل متن در یک کلیپ</strong> واژه‌ها باید به همان ترتیب و بدون واژهٔ اضافه در میانشان در متن دیالوگ باشند. تفاوت حروف بزرگ و کوچک و نشانه‌گذاری نادیده گرفته می‌شود. اگر نتیجه نبود، با نماد مداد به متن بازگردید و حالت جمله‌به‌جمله را انتخاب کنید.</p>
+    <p>«بعدی» و «قبلی» در ترتیب پخش حرکت می‌کنند. «نمونهٔ بعدی» فیلم دیگری برای همان جمله نشان می‌دهد. اگر صفحهٔ بعد موجود باشد، «نتیجه‌های بیشتر» جست‌وجوی همان جمله را تا پنج صفحه ادامه می‌دهد. روی نام فیلم بزنید تا صفحهٔ اصلی کلیپ باز شود.</p>
+    <p>با دکمهٔ تنظیمات بالا سمت راست، عرض، ارتفاع و پخش پیاپی را تغییر دهید. با <kbd>Esc</kbd> به متن برگردید. هر مرورگر تنظیمات مستقل دارد.</p>
+    <p>هر بار حداکثر ۸۰۰۰ نویسه و ۶۰ جمله بفرستید. هر عبارت جست‌وجو می‌تواند تا ۴۲۰ نویسه داشته باشد. سطر تازه نیز مرز جمله است.</p>
+  </section>
+  <section>
+    <h2>مجوزها و رفع اشکال</h2>
+    <p>درخواست‌ها فقط به <a href="https://clip.cafe/" rel="noreferrer">Clip.Cafe</a> می‌روند. افزونه به‌طور مداوم صفحه یا کلیپ‌بورد را زیر نظر ندارد. خواندن کلیپ‌بورد به میان‌بر یا دکمهٔ چسباندن وابسته است. هنگام پخش پیاپی، جست‌وجوی جملهٔ بعد ممکن است زودتر شروع شود. متن محرمانه را جست‌وجو نکنید.</p>
+    <p>اگر مرورگر انتخاب را در صفحه‌ای مانند PDF داخلی یا فروشگاه افزونه‌ها نمی‌خواند، متن را کپی و دستی وارد کنید. اگر پخش خودکار مجاز نبود، روی دکمهٔ پخش بزنید. دسترسی مستقیم به ویدئو به سایت و پشتیبانی مرورگر از MP4 وابسته است.</p>
+    <p>لوگو از روی تصویر ارسالی بازطراحی شده است. هر دو نسخه از یک کد جاوااسکریپت استفاده می‌کنند. برای توسعه، <code>rahnamaye_tosee.md</code> و <a href="azmoone_motore.html">آزمون آفلاین</a> را ببینید.</p>
+  </section>
+  <footer><a href="https://github.com/mohammadmasahi" rel="noopener noreferrer">به گیت‌هاب ما سر بزنید <bdi>@mohammadmasahi</bdi></a></footer>
+</body></html>
