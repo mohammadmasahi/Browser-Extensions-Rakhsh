@@ -39,3 +39,10 @@ Open the version-specific guide for setup, source and limitations. Installable a
 برای روش راه‌اندازی، سورس و محدودیت‌ها به راهنمای همان نسخه مراجعه کنید. فایل نصب در صورت وجود پس از بررسی در بخش Releases مخزن ارائه می‌شود؛ انتشار آن هنوز تأیید نشده است.
 
 **پیش از استفاده:** بررسی مرورگر جایگزین ممیزی کامل امنیت دستگاه نیست. بسته ZIP بدون امضا به معنای تأیید فروشگاه افزونه نیست.
+
+
+## Modular development | توسعه ماژولار
+
+Development branch: `module/device-checkup`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
+
+این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.

@@ -39,3 +39,10 @@ Open the version-specific guide for setup, source and limitations. Installable a
 برای روش راه‌اندازی، سورس و محدودیت‌ها به راهنمای همان نسخه مراجعه کنید. فایل نصب در صورت وجود پس از بررسی در بخش Releases مخزن ارائه می‌شود؛ انتشار آن هنوز تأیید نشده است.
 
 **پیش از استفاده:** جست‌وجو و پخش به Clip.Cafe وابسته است. اگر متنی انتخاب نشده باشد Alt+Q ممکن است کلیپ‌بورد را بخواند. حقوق محتوا را رعایت کنید. نسخه فایرفاکس امضا نشده است؛ جزئیات مجوز MIT و قلم در README سورس آمده است.
+
+
+## Modular development | توسعه ماژولار
+
+Development branch: `module/english-video-clips`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
+
+این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.
